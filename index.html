@@ -48,6 +48,7 @@ h2{font-size:1.1rem;margin:0 0 .5rem}
 .tag{background:var(--pa);color:var(--pi);font-size:.82rem;padding:.12rem .55rem}
 .tadabtn{min-height:2.75rem;border:1.5px solid var(--ink);background:var(--acc);color:var(--on);font:inherit;font-weight:700;padding:0 .8rem;cursor:pointer}
 #toast{position:fixed;left:1rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));max-width:34rem;margin:0 auto;background:var(--ink);color:var(--bg);padding:.8rem 1rem;z-index:9;display:none}
+.tadabtn.alt{background:var(--card);color:var(--ink)}
 .tag.tx{background:var(--warn);color:var(--warnink)}
 .tag.go{background:transparent;color:var(--mute);border:1px solid var(--line)}
 .note{margin:.6rem 0 0}
@@ -204,7 +205,7 @@ function view(){
  const d=DAYS[sel],td=today(),f=focusIdx(d,td);
  $("view").innerHTML=d.s.map((s,j)=>{
   const k=K[s.k],gt=s.gt?`<span class="tag go">${GM[s.gt[0]]} about ${s.gt[1]} min${s.gt[2]?" "+esc(s.gt[2]):""}</span>`:"";
-  const tk=TIX[d.d+" "+s.a],tq=TX[d.d+" "+s.a],tx=tq?`<span class="tag tx">🚕 Taxi option about ${tq[0]} min, saves about ${tq[3]-tq[0]} min, roughly ₩${tq[1].toLocaleString("en")} to ₩${tq[2].toLocaleString("en")}</span><button class="tadabtn" data-uber="${d.d+" "+s.a}">🚕 Open Uber</button>`:"";
+  const tk=TIX[d.d+" "+s.a],tq=TX[d.d+" "+s.a],tx=tq?`<span class="tag tx">🚕 Taxi option about ${tq[0]} min, saves about ${tq[3]-tq[0]} min, roughly ₩${tq[1].toLocaleString("en")} to ₩${tq[2].toLocaleString("en")}</span><button class="tadabtn" data-uber="${d.d+" "+s.a}">🚕 Open Uber</button><button class="tadabtn alt" data-kride="${d.d+" "+s.a}">🚕 K.Ride, copy name</button>`:"";
   return `<div class="wrap"><article class="card${f.i===j&&f.badge?" now":""}" ${f.i===j?'id="focus"':""}>
   ${f.i===j&&f.badge?`<span class="badge">${f.now?"Now":"Next up"}</span>`:""}
   <div class="time">${s.lab||s.a+" – "+s.b}</div><h3>${esc(s.en)}</h3>
@@ -224,7 +225,7 @@ function info(){
  c("🆘 Emergency in Korea",["Police: 112","Ambulance and fire: 119","Korea Travel Hotline: 1330"])+
  c("🥢 Food",["No beef. Show this card at restaurants."],beef)+
  c("✅ Still to confirm",["Early check-in (bag storage is confirmed).","Haeundae Light Festival and Winter Light Tree Festival dates.","Huinnyeoul coast tunnel status (reported closed).","Shinsegae Friday hours.","Running Man start time."])+
- c("💡 Tips",["Directions opens Naver Map at the place. Tap its directions button to start from where you are.","If a place isn’t found in Naver Map, search it by name or use the Photos link in Google Maps.","You need mobile data. Download the Busan offline map in Naver Map as a backup.","Tickets open from this site. If one doesn’t open, use the screenshot on your phone.","Taxi options are estimates from the distance and Busan’s metered fare (₩4,800 base, ₩100 per 132 m after the first 2 km). Traffic and night surcharges change them. A regular taxi seats 4, so the fare is shared. Show the driver card for the address.","Uber button: it opens Uber with your location as pickup and the place as the destination. If the destination is empty, paste the copied Korean name. Pick the taxi option in Uber (not UberX). Uber works with an overseas card and no Korean phone number. If no car comes, hail a street taxi and show the driver card."])}
+ c("💡 Tips",["Directions opens Naver Map at the place. Tap its directions button to start from where you are.","If a place isn’t found in Naver Map, search it by name or use the Photos link in Google Maps.","You need mobile data. Download the Busan offline map in Naver Map as a backup.","Tickets open from this site. If one doesn’t open, use the screenshot on your phone.","Taxi options are estimates from the distance and Busan’s metered fare (₩4,800 base, ₩100 per 132 m after the first 2 km). Traffic and night surcharges change them. A regular taxi seats 4, so the fare is shared. Show the driver card for the address.","Uber button: it opens Uber with your location as pickup and the place as the destination. If the destination is empty, paste the copied Korean name. Pick the taxi option in Uber (not UberX). Uber works with an overseas card and no Korean phone number. K.Ride button: it copies the Korean place name, then opens k.ride (Kakao Mobility’s app for visitors, no Korean phone number needed). On iPhone tap Open on the store page. Paste the name as the destination. Compare the quoted fare in k.ride and Uber for the same trip. If no car comes, hail a street taxi and show the driver card."])}
 function scrollNow(){
  const el=$("focus");if(!el){scrollTo(0,0);return}
  const nav=document.querySelector("nav");
@@ -235,12 +236,19 @@ $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel=+b.dat
 function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",6000)}
 async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(e){}
  try{const a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}}
+async function openKride(key){
+ const d=TXD[key],ok=await copyText(d[0]);
+ toast(ok?`Copied ${d[0]} (${d[1]}). Paste it as the destination in k.ride.`:`Type ${d[0]} (${d[1]}) as the destination in k.ride.`);
+ const store="https://apps.apple.com/app/id6474654222",play="https://play.google.com/store/search?q=k.ride%20kakao%20mobility&c=apps";
+ setTimeout(()=>{location.href=IOS?store:play},400)}
 async function openUber(key){
  const d=TXD[key],ok=await copyText(d[0]);
  toast(ok?`Opening Uber. If the destination is empty, paste ${d[0]} (${d[1]}).`:`Opening Uber. If the destination is empty, type ${d[0]} (${d[1]}).`);
  const nm=d[1]+" ("+d[0]+")",adr=d[0]+", 부산",u="https://m.uber.com/ul/?action=setPickup&pickup=my_location&"+enc("dropoff[nickname]")+"="+enc(nm)+"&"+enc("dropoff[formatted_address]")+"="+enc(adr);
  setTimeout(()=>{location.href=u},400)}
 $("view").onclick=e=>{
+ const kr=e.target.closest("button[data-kride]");
+ if(kr){openKride(kr.dataset.kride);return}
  const ta=e.target.closest("button[data-uber]");
  if(ta){openUber(ta.dataset.uber);return}
  const t=e.target.closest("button[data-tk]");
