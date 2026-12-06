@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0A6FD6">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#FBF9F6;--card:#fff;--ink:#1A1A1A;--mute:#5E626B;--line:#E1E3E8;--warn:#FFF2D6;--warnink:#6B4700;
  --acc:#6B2CF5;--pa:#E4D9FF;--pi:#34188A;--on:#fff;--hink:#fff;--wave:rgba(255,255,255,.45);color-scheme:light}
@@ -83,6 +84,7 @@ ul{padding-left:1.1rem;margin:.4rem 0 0}li{margin-bottom:.35rem}
 <dialog id="tixDlg"><h2 id="tixH"></h2><p id="tixP"></p><div id="tixA"></div><div class="btns" style="justify-content:center"><button id="tixX">Close</button></div></dialog>
 <script>
 const APP="busan.trip";
+try{if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js")}catch(e){}
 const UA=navigator.userAgent,ANDROID=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA);
 const PAL=[
 {n:"Sunrise coral",L:{acc:"#F0401F",pa:"#FFDCD2",pi:"#7A1D0F",on:"#FFFFFF",hink:"#FFFFFF"},D:{acc:"#FF7A62",pa:"#4A211A",pi:"#FFD0C6",on:"#2A0C06",hink:"#2A0C06"}},
