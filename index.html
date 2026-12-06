@@ -49,16 +49,21 @@ h2{font-size:1.1rem;margin:0 0 .5rem}
 .tag.go{background:transparent;color:var(--mute);border:1px solid var(--line)}
 .note{margin:.6rem 0 0}
 .warn{margin:.6rem 0 0;background:var(--warn);color:var(--warnink);padding:.5rem .7rem}
+.inn{margin:.6rem 0 0;padding:.55rem .7rem;background:var(--pa);color:var(--pi)}
+.inn b{display:block;margin-bottom:.25rem}
+.inn div{display:flex;gap:.6rem;padding:.1rem 0}
+.inn .t{font-weight:700;font-variant-numeric:tabular-nums;flex:0 0 3rem}
 .place{border-top:1px solid var(--line);margin-top:.75rem;padding-top:.7rem}
 .place .nm{font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .btns a,.btns button{min-height:2.75rem;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:inherit;padding:0 .8rem;text-decoration:none;cursor:pointer}
 .btns a.go{background:var(--acc);color:var(--on);font-weight:600;flex:1 1 9rem}
-.tk{width:100%;min-height:2.75rem;margin-top:.8rem;border:1.5px dashed var(--acc);background:var(--pa);color:var(--pi);font:inherit;font-weight:600;cursor:pointer}
+.tk{width:100%;min-height:2.75rem;margin-top:.8rem;border:1.5px solid var(--ink);background:var(--acc);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
 dialog{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);width:min(92vw,28rem);padding:1.4rem;text-align:center}
 dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog .big{font-size:2rem;font-weight:700;margin:.8rem 0 .3rem;line-height:1.25}
 dialog .sm{color:var(--mute)}
+.tixbox{max-height:62vh;overflow:auto;border:1.5px solid var(--ink);margin-top:.6rem}.tixbox img{display:block;width:100%;height:auto;background:#fff}
 dialog a.open{display:block;margin:1rem 0 0;padding:.8rem;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none}
 ul{padding-left:1.1rem;margin:.4rem 0 0}li{margin-bottom:.35rem}
 .card .btns{margin-top:.6rem}
@@ -86,25 +91,19 @@ const K={airport:["✈️","Airport"],hotel:["🛏️","Hotel"],food:["🍜","Re
 const GM={walk:"🚶 Walk",taxi:"🚕 Taxi",transit:"🚇 Transit"};
 const P=(en,ko,q,adr)=>({en,ko:ko||null,q:q||ko||en,adr:adr||null});
 const HOTEL=P("Brown Suites Busan (hotel)","브라운 스위트 부산역","브라운 스위트 부산역","부산 동구 충장대로 160 협성마리나G7");
-const S=(a,b,k,en,ty,note,gt,places,warn,lab)=>({a,b,k,en,ty,note,gt,places:places||[],warn,lab});
+const S=(a,b,k,en,ty,note,gt,places,warn,lab,inn)=>({a,b,k,en,ty,note,gt,places:places||[],warn,lab,inn:inn||[]});
 const DAYS=[
 {d:7,w:"Mon",t:"Arrival and Nampo",s:[
 S("08:05","09:30","airport","Land at Gimhae International Airport","Airport","Immigration, bags and a SIM or eSIM. Show your e-Arrival Card at immigration. 09:30 is my estimate for getting out, not a fixed time.",null,[]),
 S("09:30","10:45","hotel","Airport to Brown Suites Busan","Hotel","About 50 to 75 min by transit or taxi. Drop your bags even if the room isn’t ready.",null,[HOTEL]),
 S("11:00","12:15","food","Lunch at Sinbalwon","Dumpling restaurant","A well-known dumpling house in Choryang.",["walk",13],[P("Sinbalwon (dumpling restaurant)","신발원")]),
 S("12:30","15:00","hotel","Rest, nap and check in","Hotel","Early check-in isn’t confirmed, so ask at the desk. Recharge after the overnight flight.",["walk",13],[HOTEL]),
-S("15:30","15:55","park","Yongdusan Park","Hilltop park","Open 24 hours. Busan Tower stands inside the park.",["transit",28],[P("Yongdusan Park (hilltop park)","용두산공원")]),
-S("16:00","17:00","view","Busan Tower","Observation tower","Open 10:00 to 22:00. City and harbour views from the deck.",["walk",1],[P("Busan Tower (observation tower)","부산타워")]),
+S("15:30","17:00","park","Yongdusan Park and Busan Tower","Hilltop park with an observation tower","The tower stands inside the park, so this is one stop. Walk the park first, then go up the tower (open 10:00 to 22:00) for city and harbour views.",["transit",28],[P("Yongdusan Park (hilltop park)","용두산공원"),P("Busan Tower (observation tower, inside the park)","부산타워")],null,null,[{t:"15:30",en:"Walk around Yongdusan Park",ty:"Hilltop park"},{t:"16:00",en:"Busan Tower",ty:"Observation tower"}]),
 S("17:15","19:15","street","Gwangbok-ro Fashion Street","Shopping street","Go for the Winter Light Tree Festival lights, roughly 18:00 to 22:00.",["walk",7],[P("Gwangbok-ro Fashion Street (shopping street)","광복로 패션거리")],"Festival dates aren’t confirmed. Check when you’re there."),
 S("19:30","21:00","market","Dinner at Bupyeong Kkangtong Market","Covered street-food market","Open 09:30 to 23:30. Pick stalls as you walk.",["walk",15],[P("Bupyeong Kkangtong Market (street-food market)","부평깡통시장")]),
 S("21:00","21:40","hotel","Back to Brown Suites Busan","Hotel","About 24 min by transit or taxi.",null,[HOTEL])]},
 {d:8,w:"Tue",t:"Gamcheon and Songdo",s:[
-S("09:20","09:50","village","Gamcheon Culture Village","Painted hillside village","Leave Brown Suites by 08:40. Arrive before 10:00 to beat the crowds for photos.",["transit",38,"from the hotel"],[P("Gamcheon Culture Village (painted hillside village)","감천문화마을")]),
-S("09:55","10:40","cafe","Coffee It House","Cafe with a village view","Known for its unobstructed view over the village.",["walk",1],[P("Coffee It House (cafe)",null,"Coffee It House 감천문화마을")]),
-S("10:45","11:05","photo","Stairs to See Stars","Photo spot","Stair photo spot with village views.",["walk",5],[P("Stairs to See Stars (photo spot)",null,"별을 보는 계단 감천문화마을")]),
-S("11:15","11:40","view","Village viewpoint","Viewpoint","Look out over the rooftops.",["walk",7],[P("Gamcheon village viewpoint",null,"감천문화마을 전망대")]),
-S("11:45","12:05","photo","New Little Prince statue","Photo spot","Statue photo stop.",["walk",2],[P("New Little Prince statue (photo spot)",null,"감천문화마을 어린왕자")]),
-S("12:10","12:35","view","Haneul Maru Observatory","Rooftop observation deck","Last stop in the village.",["walk",3],[P("Haneul Maru Observatory (observation deck)","하늘마루 전망대","감천문화마을 하늘마루 전망대")]),
+S("09:20","12:35","village","Gamcheon Culture Village","Painted hillside village","Leave Brown Suites by 08:40 and arrive before 10:00 to beat the crowds for photos. Everything below is inside the village, so you walk between the spots (1 to 7 min each).",["transit",38,"from the hotel"],[P("Gamcheon Culture Village (painted hillside village)","감천문화마을"),P("Coffee It House (cafe, inside the village)",null,"Coffee It House 감천문화마을"),P("Stairs to See Stars (photo spot, inside the village)",null,"별을 보는 계단 감천문화마을"),P("Village viewpoint (inside the village)",null,"감천문화마을 전망대"),P("New Little Prince statue (photo spot, inside the village)",null,"감천문화마을 어린왕자"),P("Haneul Maru Observatory (observation deck, inside the village)","하늘마루 전망대","감천문화마을 하늘마루 전망대")],null,null,[{t:"09:20",en:"Arrive and wander the lanes",ty:"Painted hillside village"},{t:"09:55",en:"Coffee It House",ty:"Cafe with a village view"},{t:"10:45",en:"Stairs to See Stars",ty:"Photo spot"},{t:"11:15",en:"Village viewpoint",ty:"Viewpoint"},{t:"11:45",en:"New Little Prince statue",ty:"Photo spot"},{t:"12:10",en:"Haneul Maru Observatory",ty:"Observation deck, last stop"}]),
 S("13:10","14:05","food","Lunch near Songdo Beach","Restaurant (your pick)","Nothing booked. Choose a place near the beach on the day.",["transit",32],[P("Restaurants near Songdo Beach",null,"송도해수욕장 맛집")]),
 S("14:10","14:50","beach","Songdo Beach","Beach","Stroll the beach and the walkway over the water.",["walk",5],[P("Songdo Beach","송도해수욕장")]),
 S("15:05","16:00","ride","Songdo cable car","Cable car","Open 12:00 to 20:00. Buy one-way tickets at the counter.",["walk",11],[P("Songdo Bay Station (cable car)","송도베이스테이션")]),
@@ -147,10 +146,7 @@ S("19:10","20:45","market","Dinner at Haeundae Traditional Market","Street-food 
 S("20:45","21:45","hotel","Back to Brown Suites Busan","Hotel","About 56 min by transit or taxi.",null,[HOTEL])]},
 {d:11,w:"Fri",t:"Coastal walk and Gwangalli",s:[
 S("09:15","09:45","view","Oryukdo Skywalk","Glass-floor walkway","Free. Open 09:00 to 18:00. Leave Brown Suites by 08:15.",["transit",58,"from the hotel"],[P("Oryukdo Skywalk (glass-floor walkway)","오륙도 스카이워크")]),
-S("10:05","10:25","photo","Nongbawi Rock","Coastal rock","Coastal rock along the walk.",["walk",18],[P("Nongbawi Rock (coastal rock)","농바위")]),
-S("10:40","11:00","coast","Igidae Coastal Trail","Coastal walking trail","First stretch of the coastal trail.",["walk",12],[P("Igidae Coastal Trail (walking trail)","이기대 갈맷길")]),
-S("11:25","11:45","view","Igidae Seopjari","Coastal viewpoint","Details not confirmed. Enjoy the sea views on the way.",["walk",22,"along the trail"],[P("Igidae Seopjari (coastal viewpoint)",null,"이기대 섶자리")]),
-S("11:50","12:10","park","Igidae","Coastal park","Open 24 hours. End of the walk.",["walk",1],[P("Igidae (coastal park)","이기대공원")]),
+S("10:05","12:10","coast","Igidae Coastal Trail walk","Coastal walking trail and park","Nongbawi Rock, the trail, Seopjari and Igidae park are all along one coastal path, so this is one walk. Take it slowly and enjoy the sea views.",["walk",18,"from the Skywalk"],[P("Nongbawi Rock (coastal rock)","농바위"),P("Igidae Coastal Trail (walking trail)","이기대 갈맷길"),P("Igidae Seopjari (coastal viewpoint)",null,"이기대 섶자리"),P("Igidae (coastal park)","이기대공원")],"Details for Seopjari aren’t confirmed. Follow the trail and skip it if you can’t find it.",null,[{t:"10:05",en:"Nongbawi Rock",ty:"Coastal rock"},{t:"10:40",en:"Igidae Coastal Trail",ty:"Coastal walking trail"},{t:"11:25",en:"Igidae Seopjari",ty:"Coastal viewpoint"},{t:"11:50",en:"Igidae park",ty:"Coastal park, end of the walk"}]),
 S("12:30","13:45","food","Lunch at Sot Sot Gwangalli","Restaurant","The menu has beef options, so order a non-beef dish.",["taxi",15,"about ₩6,000 to 10,000, or a 35 min walk"],[P("Sot Sot Gwangalli (restaurant)",null,"Sot Sot Gwangalli")]),
 S("14:00","15:15","beach","Gwangalli Beach","Beach","Walk, find a cafe and look at the bridge. Street performers sometimes play.",["walk",9],[P("Gwangalli Beach","광안리해수욕장")]),
 S("15:25","15:55","shop","Orange Bada","Cute goods shop","Short browse.",["walk",3],[P("Orange Bada (shop)",null,"Orange Bada 광안리")]),
@@ -162,18 +158,14 @@ S("19:35","20:30","hotel","Back to Brown Suites Busan","Hotel","About 51 min by 
 {d:12,w:"Sat",t:"Huinnyeoul and flight home",s:[
 S("08:30","08:45","hotel","Check out and leave your bags","Hotel","Ask the hotel to hold bags until about 13:30.",null,[HOTEL]),
 S("09:00","09:15","food","Isaac Toast Choryang","Toast shop (takeaway)","Takeaway breakfast, then go.",["walk",14],[P("Isaac Toast Choryang (toast shop)","이삭토스트 초량점")]),
-S("09:50","10:20","village","Huinnyeoul Culture Village","Seaside village","Start at the top and walk down, it’s quieter. A taxi may be faster than the 34 min by transit.",["transit",34],[P("Huinnyeoul Culture Village (seaside village)","흰여울문화마을")]),
-S("10:25","10:55","cafe","Cafe MAIN","Sea-view cafe","Take the stairs in front of the cafe to reach the coast tunnel.",["walk",1],[P("Cafe MAIN (sea-view cafe)",null,"카페 MAIN 흰여울")]),
-S("11:20","11:35","coast","Huinnyeol Coast Tunnel","Coastal tunnel walk (optional)","Skip it if it’s closed.",["walk",21],[P("Huinnyeol Coast Tunnel (coastal walk)","흰여울 해안터널")],"Reported temporarily closed. Check recent reviews before walking there."),
-S("11:55","12:25","food","Lunch at Mahouga","Small Japanese restaurant","Small shop with Japanese food.",["walk",18],[P("Mahouga (Japanese restaurant)","마호우가")]),
-S("12:30","12:45","shop","Sosohan Hinyeoul and the village info centre","Small shops and info centre","Cute shops along the path. The info centre is the end point. Leave the village by 12:45.",["walk",1],[P("Sosohan Hinyeoul (shops)",null,"소소한 흰여울"),P("Huinnyeoul Culture Village info centre","흰여울문화마을 안내센터")]),
+S("09:50","12:45","village","Huinnyeoul Culture Village","Seaside village","Cafe MAIN, the coast tunnel, lunch and the shops are all inside the village, so this is one stop. Start at the top and walk down, it’s quieter. A taxi may be faster than the 34 min by transit.",["transit",34],[P("Huinnyeoul Culture Village (seaside village)","흰여울문화마을"),P("Cafe MAIN (sea-view cafe, inside the village)",null,"카페 MAIN 흰여울"),P("Huinnyeol Coast Tunnel (coastal walk, inside the village)","흰여울 해안터널"),P("Mahouga (Japanese restaurant, inside the village)","마호우가"),P("Sosohan Hinyeoul (shops, inside the village)",null,"소소한 흰여울"),P("Huinnyeoul Culture Village info centre (end point)","흰여울문화마을 안내센터")],"The coast tunnel is reported temporarily closed. Check recent reviews and skip it if so.",null,[{t:"09:50",en:"Walk the village top-down",ty:"Seaside village"},{t:"10:25",en:"Cafe MAIN",ty:"Sea-view cafe. Stairs in front lead to the tunnel"},{t:"11:20",en:"Huinnyeol Coast Tunnel",ty:"Coastal walk (optional)"},{t:"11:55",en:"Lunch at Mahouga",ty:"Small Japanese restaurant"},{t:"12:30",en:"Sosohan Hinyeoul",ty:"Small shops along the path"},{t:"12:40",en:"Village info centre",ty:"End point"}]),
 S("12:45","13:30","hotel","Back to Brown Suites Busan, collect bags","Hotel","34 min by transit, a taxi may be faster.",null,[HOTEL]),
 S("13:30","14:45","airport","Travel to Gimhae Airport","Airport","About 57 min. Download the SmartPass app for facial recognition at departure.",null,[P("Gimhae International Airport","김해국제공항")]),
 S("14:45","17:45","airport","Check in and wait at the airport","Airport","Jeju Air’s exact check-in cutoff isn’t confirmed, so ask at the counter.",null,[]),
 S("17:45","23:59","flight","Flight home to Singapore","Flight 7C 2641","Departs 17:45, lands 23:25 Singapore time.",null,[],null,"17:45 – 23:25 SGT")]}
 ];
-const TIX={"9 11:00":{f:"tickets/running-man.pdf",t:"Running Man + Dynamic Maze, 4 people, 90 min. Show the Klook voucher and swap it for a physical ticket."},
-"10 11:30":{f:"tickets/sky-capsule.pdf",t:"Sky Capsule one-way from Cheongsapo, 4-person capsule. 7th session, 11:30 to 12:00 boarding window."}};
+const TIX={"9 11:00":{f:"tickets/running-man.pdf",i:"tickets/running-man.jpg",t:"Running Man + Dynamic Maze, 4 people, 90 min. Show the Klook voucher and swap it for a physical ticket."},
+"10 11:30":{f:"tickets/sky-capsule.pdf",i:"tickets/sky-capsule.jpg",t:"Sky Capsule one-way from Cheongsapo, 4-person capsule. 7th session, 11:30 to 12:00 boarding window."}};
 let theme=null,sel=0;
 try{theme=localStorage.getItem("theme")}catch(e){}
 const $=id=>document.getElementById(id);
@@ -222,8 +214,9 @@ function view(){
   <div class="time">${s.lab||s.a+" – "+s.b}</div><h3>${esc(s.en)}</h3>
   <div class="tags"><span class="tag">${k[0]} ${esc(s.ty||k[1])}</span>${gt}</div>
   ${s.note?`<p class="note">${esc(s.note)}</p>`:""}${s.warn?`<div class="warn">⚠️ ${esc(s.warn)}</div>`:""}
+  ${s.inn.length?`<div class="inn"><b>Inside, in order</b>${s.inn.map(x=>`<div><span class="t">${x.t}</span><span>${esc(x.en)}<br><small>${esc(x.ty)}</small></span></div>`).join("")}</div>`:""}
   ${s.places.map(placeHTML).join("")}
-  ${tk?`<button class="tk" data-tk="${d.d+" "+s.a}" data-title="${esc(s.en)}">🎫 Ticket</button>`:""}
+  ${tk?`<button class="tk" data-tk="${d.d+" "+s.a}" data-title="${esc(s.en)}">🎫 Show ticket</button>`:""}
   </article></div>`}).join("")}
 function info(){
  const c=(h,items,extra)=>`<div class="wrap"><div class="card"><h2>${h}</h2><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>${extra||""}</div></div>`;
@@ -251,10 +244,10 @@ function openDriver(b){
  $("drvTop").textContent=b.dataset.top||"이곳으로 가 주세요 (Please take me here)";
  $("drvKo").textContent=b.dataset.ko;$("drvAdr").textContent=b.dataset.adr||"";$("drvEn").textContent=b.dataset.en||"";
  $("drv").showModal()}
-async function openTicket(key,title){
- const x=TIX[key];$("tixH").textContent=title;$("tixP").textContent=x.t;$("tixA").innerHTML="";$("tixDlg").showModal();
- let ok=false;try{const r=await fetch(x.f,{method:"HEAD"});ok=r.ok}catch(e){}
- $("tixA").innerHTML=ok?`<a class="open" target="_blank" rel="noopener" href="${x.f}">Open ticket (PDF)</a>`:`<p class="sm">Ticket file isn’t on this site. Use the screenshot or email on your phone.</p>`}
+function openTicket(key,title){
+ const x=TIX[key];$("tixH").textContent=title;$("tixP").textContent=x.t;
+ $("tixA").innerHTML=`<div class="tixbox"><img alt="Ticket QR code and details" src="${x.i}" onerror="this.parentNode.innerHTML='<p class=sm>Ticket image isn’t on this site. Use the PDF or the screenshot on your phone.</p>'"></div><a class="open" target="_blank" rel="noopener" href="${x.f}">Open full PDF</a>`;
+ $("tixDlg").showModal()}
 $("drvX").onclick=()=>$("drv").close();
 $("tixX").onclick=()=>$("tixDlg").close();
 $("theme").onclick=()=>{theme=mode()==="dark"?"light":"dark";try{localStorage.setItem("theme",theme)}catch(e){}paint()};
