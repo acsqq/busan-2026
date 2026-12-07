@@ -69,6 +69,12 @@ dialog{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);wid
 dialog::backdrop{background:rgba(0,0,0,.65)}
 dialog .big{font-size:2rem;font-weight:700;margin:.8rem 0 .3rem;line-height:1.25}
 dialog .sm{color:var(--mute)}
+#drv{width:min(96vw,34rem);padding:1.2rem .9rem}
+#drv #drvTop{font-size:1.2rem;color:var(--ink)}
+#drv .big{font-size:clamp(3rem,15vw,5.2rem);font-weight:800;line-height:1.15;margin:1rem 0 .6rem;word-break:keep-all}
+#drv #drvAdr{font-size:clamp(1.6rem,7vw,2.4rem);font-weight:600;color:var(--ink);line-height:1.3;overflow-wrap:anywhere;word-break:keep-all}
+#drv #drvEn{font-size:1.5rem;color:var(--mute);margin-top:1rem!important}
+#drv #drvX{min-height:3.5rem;font-size:1.2rem;padding:0 2rem;margin-top:1rem}
 .tixbox{max-height:62vh;overflow:auto;border:1.5px solid var(--ink);margin-top:.6rem}.tixbox img{display:block;width:100%;height:auto;background:#fff}
 dialog a.open{display:block;margin:1rem 0 0;padding:.8rem;background:var(--acc);color:var(--on);font-weight:600;text-decoration:none}
 ul{padding-left:1.1rem;margin:.4rem 0 0}li{margin-bottom:.35rem}
@@ -266,7 +272,9 @@ $("view").onclick=e=>{
 function openDriver(b){
  $("drvTop").textContent=b.dataset.top||"이곳으로 가 주세요 (Please take me here)";
  $("drvKo").textContent=b.dataset.ko;$("drvAdr").textContent=b.dataset.adr||"";$("drvEn").textContent=b.dataset.en||"";
- $("drv").showModal()}
+ $("drv").showModal();
+ const k=$("drvKo"),w=$("drv").clientWidth-36,L=Math.max(...b.dataset.ko.split(/\s+/).map(x=>x.length),1);
+ k.style.fontSize=Math.max(40,Math.min(84,Math.floor(w/(L*1.02))))+"px"}
 function openTicket(key,title){
  const x=TIX[key];$("tixH").textContent=title;$("tixP").textContent=x.t;
  $("tixA").innerHTML=`<div class="tixbox"><img alt="Ticket QR code and details" src="${x.i}" onerror="this.parentNode.innerHTML='<p class=sm>Ticket image isn’t on this site. Use the PDF or the screenshot on your phone.</p>'"></div><a class="open" target="_blank" rel="noopener" href="${x.f}">Open full PDF</a>`;
