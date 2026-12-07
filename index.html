@@ -190,7 +190,8 @@ function placeHTML(p){
  return `<div class="place"><div class="nm">${esc(p.en)}</div><div class="btns">
  <a class="go" ${web?'target="_blank" rel="noopener"':''} href="${esc(navHref(p.q))}">🧭 Directions</a>
  <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${enc(p.en.replace(/ \(.*\)/,"")+" Busan")}">📷 Photos</a>
- ${p.ko?`<button data-ko="${esc(p.ko)}" data-adr="${esc(p.adr||"")}" data-en="${esc(p.en)}">🗣️ Show driver</button>`:""}</div></div>`}
+ ${p.ko?`<button data-ko="${esc(p.ko)}" data-adr="${esc(p.adr||"")}" data-en="${esc(p.en)}">🗣️ Show driver</button>`:""}
+ <button data-ride="u" data-rko="${esc(p.ko||p.q)}" data-ren="${esc(p.en.replace(/ \(.*\)/,""))}">🚕 Uber</button><button data-ride="k" data-rko="${esc(p.ko||p.q)}" data-ren="${esc(p.en.replace(/ \(.*\)/,""))}">🚕 K.Ride</button></div></div>`}
 function hero(){
  if(sel===DAYS.length){$("ht").innerHTML=`<small>Busan trip · 7 to 12 Dec 2026</small><h1>Trip info</h1><p>Hotel, flights and phrases</p>`;return}
  const d=DAYS[sel];
@@ -219,7 +220,7 @@ function view(){
   </article></div>`}).join("")}
 function info(){
  const c=(h,items,extra)=>`<div class="wrap"><div class="card"><h2>${h}</h2><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>${extra||""}</div></div>`;
- const hb=`<div class="btns"><button data-ko="${esc(HOTEL.ko)}" data-adr="${esc(HOTEL.adr)}" data-en="Brown Suites Busan">🗣️ Show driver</button><a class="go" ${(ANDROID||IOS)?"":'target="_blank" rel="noopener"'} href="${esc(navHref(HOTEL.q))}">🧭 Directions</a></div>`;
+ const hb=`<div class="btns"><button data-ko="${esc(HOTEL.ko)}" data-adr="${esc(HOTEL.adr)}" data-en="Brown Suites Busan">🗣️ Show driver</button><a class="go" ${(ANDROID||IOS)?"":'target="_blank" rel="noopener"'} href="${esc(navHref(HOTEL.q))}">🧭 Directions</a><button data-ride="u" data-rko="${esc(HOTEL.ko)}" data-ren="Brown Suites Busan">🚕 Uber</button><button data-ride="k" data-rko="${esc(HOTEL.ko)}" data-ren="Brown Suites Busan">🚕 K.Ride</button></div>`;
  const beef=`<div class="btns"><button data-ko="소고기 빼 주세요" data-adr="저는 소고기를 먹지 않아요" data-en="No beef, please. I don’t eat beef." data-top="Please tell the cook:">🗣️ Show no-beef card</button></div>`;
  return c("🛏️ Hotel",["Brown Suites Busan, near Busan Station.","160 Chungjang-daero, Dong-gu, Busan 48751 (Unit 212, Store B, Hyupsung Marina G7).","Check in on 7 Dec, check out on 12 Dec.","Luggage storage before check-in and after check-out: Store B, 2nd floor, Unit 212. Ring the doorbell. Open 09:00 to 22:00.","Food delivery: put your room number in the delivery details and the driver brings it to your room."],hb)+
  c("✈️ Flights",["Mon 7 Dec: Jeju Air 7C 2642, Singapore 00:25 to Busan 08:05.","Sat 12 Dec: Jeju Air 7C 2641, Busan 17:45 to Singapore 23:25."])+
@@ -227,7 +228,7 @@ function info(){
  c("🆘 Emergency in Korea",["Police: 112","Ambulance and fire: 119","Korea Travel Hotline: 1330"])+
  c("🥢 Food",["No beef. Show this card at restaurants."],beef)+
  c("✅ Still to confirm",["Early check-in (bag storage is confirmed).","Haeundae Light Festival and Winter Light Tree Festival dates.","Huinnyeoul coast tunnel status (reported closed).","Shinsegae Friday hours.","Running Man start time."])+
- c("💡 Tips",["Directions opens Naver Map at the place. Tap its directions button to start from where you are.","If a place isn’t found in Naver Map, search it by name or use the Photos link in Google Maps.","You need mobile data. Download the Busan offline map in Naver Map as a backup.","Tickets open from this site. If one doesn’t open, use the screenshot on your phone.","Taxi options are estimates from the distance and Busan’s metered fare (₩4,800 base, ₩100 per 132 m after the first 2 km). Traffic and night surcharges change them. A regular taxi seats 4, so the fare is shared. Show the driver card for the address.","Uber button: it opens Uber with your location as pickup and the place as the destination. If the destination is empty, paste the copied Korean name. Pick the taxi option in Uber (not UberX). Uber works with an overseas card and no Korean phone number. K.Ride button: it copies the Korean place name, then opens k.ride (Kakao Mobility’s app for visitors, no Korean phone number needed). On iPhone tap Open on the store page. Paste the name as the destination. Compare the quoted fare in k.ride and Uber for the same trip. If no car comes, hail a street taxi and show the driver card."])}
+ c("💡 Tips",["Directions opens Naver Map at the place. Tap its directions button to start from where you are.","If a place isn’t found in Naver Map, search it by name or use the Photos link in Google Maps.","You need mobile data. Download the Busan offline map in Naver Map as a backup.","Tickets open from this site. If one doesn’t open, use the screenshot on your phone.","Taxi options are estimates from the distance and Busan’s metered fare (₩4,800 base, ₩100 per 132 m after the first 2 km). Traffic and night surcharges change them. A regular taxi seats 4, so the fare is shared. Show the driver card for the address.","Uber buttons (on every place): they open Uber with your location as pickup and the place as the destination. If the destination is empty, paste the copied Korean name. Pick the taxi option in Uber (not UberX). Uber works with an overseas card and no Korean phone number. K.Ride buttons (on every place): they copy the Korean place name, then opens k.ride (Kakao Mobility’s app for visitors, no Korean phone number needed). On iPhone tap Open on the store page. Paste the name as the destination. Compare the quoted fare in k.ride and Uber for the same trip. If no car comes, hail a street taxi and show the driver card."])}
 function scrollNow(){
  const el=$("focus");if(!el){scrollTo(0,0);return}
  const nav=document.querySelector("nav");
@@ -238,17 +239,20 @@ $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel=+b.dat
 function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",6000)}
 async function copyText(s){try{await navigator.clipboard.writeText(s);return true}catch(e){}
  try{const a=document.createElement("textarea");a.value=s;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}}
-async function openKride(key){
- const d=TXD[key],ok=await copyText(d[0]);
- toast(ok?`Copied ${d[0]} (${d[1]}). Paste it as the destination in k.ride.`:`Type ${d[0]} (${d[1]}) as the destination in k.ride.`);
+async function kridePlace(ko,en){
+ const ok=await copyText(ko);
+ toast(ok?`Copied ${ko} (${en}). Paste it as the destination in k.ride.`:`Type ${ko} (${en}) as the destination in k.ride.`);
  const store="https://apps.apple.com/app/id6474654222",play="https://play.google.com/store/search?q=k.ride%20kakao%20mobility&c=apps";
  setTimeout(()=>{location.href=IOS?store:play},400)}
-async function openUber(key){
- const d=TXD[key],ok=await copyText(d[0]);
- toast(ok?`Opening Uber. If the destination is empty, paste ${d[0]} (${d[1]}).`:`Opening Uber. If the destination is empty, type ${d[0]} (${d[1]}).`);
- const nm=d[1]+" ("+d[0]+")",adr=d[0]+", 부산",u="https://m.uber.com/ul/?action=setPickup&pickup=my_location&"+enc("dropoff[nickname]")+"="+enc(nm)+"&"+enc("dropoff[formatted_address]")+"="+enc(adr);
+async function uberPlace(ko,en){
+ const ok=await copyText(ko);
+ toast(ok?`Opening Uber. If the destination is empty, paste ${ko} (${en}).`:`Opening Uber. If the destination is empty, type ${ko} (${en}).`);
+ const nm=en+" ("+ko+")",adr=ko+", 부산",u="https://m.uber.com/ul/?action=setPickup&pickup=my_location&"+enc("dropoff[nickname]")+"="+enc(nm)+"&"+enc("dropoff[formatted_address]")+"="+enc(adr);
  setTimeout(()=>{location.href=u},400)}
+const openKride=k=>kridePlace(TXD[k][0],TXD[k][1]),openUber=k=>uberPlace(TXD[k][0],TXD[k][1]);
 $("view").onclick=e=>{
+ const rd=e.target.closest("button[data-ride]");
+ if(rd){(rd.dataset.ride==="u"?uberPlace:kridePlace)(rd.dataset.rko,rd.dataset.ren);return}
  const kr=e.target.closest("button[data-kride]");
  if(kr){openKride(kr.dataset.kride);return}
  const ta=e.target.closest("button[data-uber]");
