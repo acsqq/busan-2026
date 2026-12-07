@@ -37,7 +37,7 @@ nav button{flex:0 0 auto;min-width:3.6rem;border:0;background:var(--pa);color:va
 nav button b{display:block;font-size:1.1rem}
 nav button span{display:block;font-size:.72rem}
 nav button[aria-selected=true]{background:var(--acc);color:var(--on)}
-main{max-width:36rem;margin:0 auto;padding:1.1rem 1.4rem 3rem 1rem}
+main{max-width:36rem;margin:0 auto;padding:1.1rem 1.4rem 6rem 1rem}
 .wrap{position:relative;margin:0 0 1.15rem}
 .wrap::before{content:"";position:absolute;inset:.45rem -.45rem -.45rem .45rem;background:var(--pa);border:1.5px solid var(--ink)}
 .card{position:relative;background:var(--card);border:1.5px solid var(--ink);padding:1rem}
@@ -48,6 +48,7 @@ h2{font-size:1.1rem;margin:0 0 .5rem}
 .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin:.45rem 0 0}
 .tag{background:var(--pa);color:var(--pi);font-size:.82rem;padding:.12rem .55rem}
 .tadabtn{min-height:2.75rem;border:1.5px solid var(--ink);background:var(--acc);color:var(--on);font:inherit;font-weight:700;padding:0 .8rem;cursor:pointer}
+#qrFab{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:6;min-height:3rem;border:1.5px solid var(--ink);background:var(--acc);color:var(--on);font:inherit;font-weight:700;padding:0 1rem;cursor:pointer;box-shadow:4px 4px 0 var(--ink)}
 #toast{position:fixed;left:1rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));max-width:34rem;margin:0 auto;background:var(--ink);color:var(--bg);padding:.8rem 1rem;z-index:9;display:none}
 .tadabtn.alt{background:var(--card);color:var(--ink)}
 .tag.tx{background:var(--warn);color:var(--warnink)}
@@ -79,8 +80,10 @@ ul{padding-left:1.1rem;margin:.4rem 0 0}li{margin-bottom:.35rem}
 <svg class="waves" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 C30 2 60 26 90 14 S150 2 180 14 S240 26 270 14 S330 2 360 14 V40 H0Z" style="fill:var(--wave)"/><path d="M0 24 C30 14 60 34 90 24 S150 14 180 24 S240 34 270 24 S330 14 360 24 V40 H0Z" style="fill:var(--wave)"/><path d="M0 31 C30 23 60 39 90 31 S150 23 180 31 S240 39 270 31 S330 23 360 31 V40 H0Z" style="fill:var(--bg)"/></svg></header>
 <nav><div class="in" id="tabs" role="tablist"></div></nav>
 <main id="view" aria-live="polite"></main>
+<button id="qrFab" aria-label="Show elevator QR code">🔑 Elevator QR</button>
 <div id="toast" role="status"></div>
 <dialog id="drv"><div class="sm" id="drvTop"></div><div class="big" id="drvKo" lang="ko"></div><div class="sm" id="drvAdr" lang="ko"></div><div id="drvEn" style="margin-top:.6rem"></div><div class="btns" style="justify-content:center"><button id="drvX">Close</button></div></dialog>
+<dialog id="qrDlg"><h2>Elevator QR code</h2><p class="sm">Hold the screen up to the elevator reader. Turn your screen brightness up if it won’t scan.</p><div class="tixbox"><img id="qrImg" alt="Elevator access QR code" src="qr/elevator-qr.png" onerror="this.parentNode.innerHTML='<p class=sm>QR image isn’t on this site. Use the screenshot from the hotel message.</p>'"></div><div class="btns" style="justify-content:center"><button id="qrX">Close</button></div></dialog>
 <dialog id="tixDlg"><h2 id="tixH"></h2><p id="tixP"></p><div id="tixA"></div><div class="btns" style="justify-content:center"><button id="tixX">Close</button></div></dialog>
 <script>
 const APP="busan.trip";
@@ -268,6 +271,8 @@ function openTicket(key,title){
  const x=TIX[key];$("tixH").textContent=title;$("tixP").textContent=x.t;
  $("tixA").innerHTML=`<div class="tixbox"><img alt="Ticket QR code and details" src="${x.i}" onerror="this.parentNode.innerHTML='<p class=sm>Ticket image isn’t on this site. Use the PDF or the screenshot on your phone.</p>'"></div><a class="open" target="_blank" rel="noopener" href="${x.f}">Open full PDF</a>`;
  $("tixDlg").showModal()}
+$("qrFab").onclick=()=>$("qrDlg").showModal();
+$("qrX").onclick=()=>$("qrDlg").close();
 $("drvX").onclick=()=>$("drv").close();
 $("tixX").onclick=()=>$("tixDlg").close();
 $("theme").onclick=()=>{theme=mode()==="dark"?"light":"dark";try{localStorage.setItem("theme",theme)}catch(e){}paint()};
@@ -276,7 +281,7 @@ const td0=today();if(td0)sel=td0.i;
 draw(!!td0);
 let seen=td0?td0.i:null;
 document.addEventListener("visibilitychange",()=>{
- if(document.hidden||$("drv").open||$("tixDlg").open)return;
+ if(document.hidden||$("drv").open||$("tixDlg").open||$("qrDlg").open)return;
  const n=today(),i=n?n.i:null;
  if(i!==seen){seen=i;sel=i===null?0:i}
  if(sel===DAYS.length)return;
