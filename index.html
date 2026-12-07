@@ -101,7 +101,7 @@ const HOTEL=P("Brown Suites Busan (hotel)","브라운 스위트 부산역","브�
 const S=(a,b,k,en,ty,note,gt,places,warn,lab,inn)=>({a,b,k,en,ty,note,gt,places:places||[],warn,lab,inn:inn||[]});
 const DAYS=[
 {d:7,w:"Mon",t:"Arrival and Nampo",s:[
-S("08:05","09:30","airport","Land at Gimhae International Airport","Airport","Immigration, bags and a SIM or eSIM. Show your e-Arrival Card at immigration. 09:30 is my estimate for getting out, not a fixed time.",null,[]),
+S("08:05","09:30","airport","Land at Gimhae International Airport","Airport","Immigration, bags and a SIM or eSIM. Show your e-Arrival Card at immigration. 09:30 is my estimate for getting out, not a fixed time.",null,[P("Gimhae International Airport (airport)","김해국제공항")]),
 S("09:30","10:45","hotel","Airport to Brown Suites Busan","Hotel","About 48 min by transit or taxi. Drop your bags first, even if the room isn’t ready. Luggage storage is at Store B, 2nd floor, Unit 212. Ring the doorbell and a staff member will help. Open 09:00 to 22:00.",null,[HOTEL]),
 S("11:00","12:15","food","Lunch at Sinbalwon","Dumpling restaurant","A well-known dumpling house in Choryang.",["walk",13],[P("Sinbalwon (dumpling restaurant)","신발원")]),
 S("12:30","15:00","hotel","Rest, nap and check in","Hotel","Early check-in isn’t confirmed, so ask at the desk. Bags can stay in storage until your room is ready. Recharge after the overnight flight.",["walk",13],[HOTEL]),
@@ -120,7 +120,7 @@ S("19:30","20:00","hotel","Back to Brown Suites Busan","Hotel","About 28 min by 
 {d:9,w:"Wed",t:"Seomyeon and Jeonpo",s:[
 S("09:40","10:25","food","Breakfast at Jejuga","Abalone porridge restaurant","Leave Brown Suites by 09:15.",["transit",24,"from the hotel"],[P("Jejuga (abalone porridge restaurant)",null,"제주가 서면")]),
 S("10:35","11:00","free","Get to Running Man early","Waiting time","The centre opens at 11:00. Swap your Klook voucher for the physical ticket at the desk.",["walk",7],[P("Running Man Busan (experience centre, Samjeong Tower)","삼정타워","부산진구 중앙대로 672 삼정타워","부산 부산진구 중앙대로 672 삼정타워")]),
-S("11:00","12:30","fun","Running Man Busan","Experience centre, 90 min","4 people, 90 min. Attractions are limited to 1 hour of the experience time. Trousers recommended.",null,[],"Confirm the start time on the day. No re-entry once you leave.",null),
+S("11:00","12:30","fun","Running Man Busan","Experience centre, 90 min","4 people, 90 min. Attractions are limited to 1 hour of the experience time. Trousers recommended.",null,[P("Running Man Busan (experience centre, Samjeong Tower)","삼정타워","부산진구 중앙대로 672 삼정타워","부산 부산진구 중앙대로 672 삼정타워")],"Confirm the start time on the day. No re-entry once you leave.",null),
 S("12:40","13:50","food","Lunch at Samojeong","Restaurant","Short walk from Running Man.",["walk",6],[P("Samojeong (restaurant)",null,"사모정 서면")]),
 S("14:00","15:15","mall","Lotte Department Store Busan Main","Department store","Go up to the rooftop for the observation deck.",["walk",4],[P("Lotte Department Store Busan Main","롯데백화점 부산본점")]),
 S("15:30","16:15","shop","Traders Wholesale Club","Wholesale supermarket","Snacks and souvenirs.",["walk",14],[P("Traders Wholesale Club (wholesale supermarket)",null,"Traders Wholesale Club 부산")]),
@@ -128,7 +128,7 @@ S("16:40","21:00","street","Jeonpo Cafe Street area","Cafe street with small sho
 S("21:00","21:40","hotel","Back to Brown Suites Busan","Hotel","About 38 min by transit or taxi. Order dinner delivery on the way.",null,[HOTEL]),
 S("21:45","22:30","food","Dinner delivered to the hotel","Delivery","The hotel confirmed delivery to your room. When you place the order, put your room number in the delivery details and the driver brings it to your room. Order about 21:15 so it arrives when you do.",null,[HOTEL])]},
 {d:10,w:"Thu",t:"Temple, Sky Capsule and Haeundae",s:[
-S("07:00","08:25","food","Leave the hotel, breakfast on the way","Breakfast and transit","Leave Brown Suites at 07:00. The ride to the temple is about 85 min, so grab breakfast on the way.",null,[]),
+S("07:00","08:25","food","Leave the hotel, breakfast on the way","Breakfast and transit","Leave Brown Suites at 07:00. The ride to the temple is about 85 min, so grab breakfast on the way.",null,[P("Haedong Yonggungsa Temple (seaside temple)","해동용궁사")]),
 S("08:30","10:00","temple","Haedong Yonggungsa Temple","Seaside temple","Temple along the shore.",null,[P("Haedong Yonggungsa Temple (seaside temple)","해동용궁사")]),
 S("10:50","11:15","cafe","DIART coffee","Cafe, kaymak bread","Kaymak honey milk bread sells out before lunch.",["taxi",50,"or transit"],[P("DIART coffee (cafe, Cheongsapo)",null,"DIART 청사포")]),
 S("11:30","12:15","ride","Sky Capsule, Cheongsapo to Mipo","Coastal gondola","Be at the Cheongsapo gate by 11:15 to 11:30. Your ticket is the 7th session, 11:30 to 12:00. That is a boarding window, not a departure time. The ride takes about 30 min.",["walk",2],[P("Sky Capsule, Cheongsapo station (coastal gondola)","청사포 스카이캡슐","청사포 스카이캡슐")],"Board early in the window so lunch isn’t pushed back."),
@@ -150,7 +150,7 @@ S("15:25","15:55","shop","Orange Bada","Cute goods shop","Short browse.",["walk"
 S("16:00","16:35","bakery","All Sunday Gwangan","Bagel shop","Bagel snack.",["walk",3],[P("All Sunday Gwangan (bagel shop)",null,"All Sunday Gwangan")]),
 S("16:40","17:10","shop","Cosy Mosy","Handmade goods shop","Handmade goods.",["walk",4],[P("Cosy Mosy (handmade goods shop)",null,"Cosy Mosy 광안리")]),
 S("17:30","18:30","mall","Shinsegae Department Store Centum City","Department store","The largest department store in the world. Try o’donut and Stand Oil.",["transit",20],[P("Shinsegae Department Store Centum City","신세계 센텀시티")],"Friday opening hours aren’t verified."),
-S("18:30","19:30","food","Dinner at the 4F food park","Food court","You can change this if you want something else.",null,[]),
+S("18:30","19:30","food","Dinner at the 4F food park","Food court","You can change this if you want something else.",null,[P("Shinsegae Department Store Centum City (food park, 4th floor)","신세계 센텀시티")]),
 S("19:35","20:30","hotel","Back to Brown Suites Busan","Hotel","About 51 min by transit or taxi.",null,[HOTEL])]},
 {d:12,w:"Sat",t:"Huinnyeoul and flight home",s:[
 S("09:00","09:10","hotel","Check out and leave your bags","Hotel","Storage is open 09:00 to 22:00, so don’t arrive before 09:00. Go to Store B, 2nd floor, Unit 212 and ring the doorbell. Bags stay there until you collect them about 12:45 to 13:30.",null,[HOTEL]),
@@ -158,8 +158,8 @@ S("09:25","09:40","food","Isaac Toast Choryang","Toast shop (takeaway)","Takeawa
 S("10:15","12:45","village","Huinnyeoul Culture Village","Seaside village","Cafe MAIN, the coast tunnel, lunch and the shops are all inside the village, so this is one stop. Start at the top and walk down, it’s quieter. A taxi may be faster than the 34 min by transit.",["transit",34],[P("Huinnyeoul Culture Village (seaside village)","흰여울문화마을"),P("Cafe MAIN (sea-view cafe, inside the village)",null,"카페 MAIN 흰여울"),P("Huinnyeol Coast Tunnel (coastal walk, inside the village)","흰여울 해안터널"),P("Mahouga (Japanese restaurant, inside the village)","마호우가"),P("Sosohan Hinyeoul (shops, inside the village)",null,"소소한 흰여울"),P("Huinnyeoul Culture Village info centre (end point)","흰여울문화마을 안내센터")],"The coast tunnel is reported temporarily closed. Check recent reviews and skip it if so.",null,[{t:"10:15",en:"Walk the village top-down",ty:"Seaside village"},{t:"10:35",en:"Cafe MAIN",ty:"Sea-view cafe. Stairs in front lead to the tunnel"},{t:"11:20",en:"Huinnyeol Coast Tunnel",ty:"Coastal walk (optional)"},{t:"11:55",en:"Lunch at Mahouga",ty:"Small Japanese restaurant"},{t:"12:30",en:"Sosohan Hinyeoul",ty:"Small shops along the path"},{t:"12:40",en:"Village info centre",ty:"End point"}]),
 S("12:45","13:30","hotel","Back to Brown Suites Busan, collect bags","Hotel","About 33 min by transit. A taxi may be faster.",null,[HOTEL]),
 S("13:30","14:45","airport","Travel to Gimhae Airport","Airport","About 57 min. Download the SmartPass app for facial recognition at departure.",null,[P("Gimhae International Airport","김해국제공항")]),
-S("14:45","17:45","airport","Check in and wait at the airport","Airport","Jeju Air’s exact check-in cutoff isn’t confirmed, so ask at the counter.",null,[]),
-S("17:45","23:59","flight","Flight home to Singapore","Flight 7C 2641","Departs 17:45, lands 23:25 Singapore time.",null,[],null,"17:45 – 23:25 SGT")]}
+S("14:45","17:45","airport","Check in and wait at the airport","Airport","Jeju Air’s exact check-in cutoff isn’t confirmed, so ask at the counter.",null,[P("Gimhae International Airport (airport)","김해국제공항")]),
+S("17:45","23:59","flight","Flight home to Singapore","Flight 7C 2641","Departs 17:45, lands 23:25 Singapore time.",null,[P("Gimhae International Airport (airport)","김해국제공항")],null,"17:45 – 23:25 SGT")]}
 ];
 const TIX={"9 11:00":{f:"tickets/running-man.pdf",i:"tickets/running-man.jpg",t:"Running Man + Dynamic Maze, 4 people, 90 min. Show the Klook voucher and swap it for a physical ticket."},
 "10 11:30":{f:"tickets/sky-capsule.pdf",i:"tickets/sky-capsule.jpg",t:"Sky Capsule one-way from Cheongsapo, 4-person capsule. 7th session, 11:30 to 12:00 boarding window."}};
@@ -208,7 +208,7 @@ function view(){
  const d=DAYS[sel],td=today(),f=focusIdx(d,td);
  $("view").innerHTML=d.s.map((s,j)=>{
   const k=K[s.k],gt=s.gt?`<span class="tag go">${GM[s.gt[0]]} about ${s.gt[1]} min${s.gt[2]?" "+esc(s.gt[2]):""}</span>`:"";
-  const tk=TIX[d.d+" "+s.a],tq=TX[d.d+" "+s.a],tx=tq?`<span class="tag tx">🚕 Taxi option about ${tq[0]} min, saves about ${tq[3]-tq[0]} min, roughly ₩${tq[1].toLocaleString("en")} to ₩${tq[2].toLocaleString("en")}</span><button class="tadabtn" data-uber="${d.d+" "+s.a}">🚕 Open Uber</button><button class="tadabtn alt" data-kride="${d.d+" "+s.a}">🚕 K.Ride, copy name</button>`:"";
+  const tk=TIX[d.d+" "+s.a],tq=TX[d.d+" "+s.a],tx=tq?`<span class="tag tx">🚕 Taxi option about ${tq[0]} min, saves about ${tq[3]-tq[0]} min, roughly ₩${tq[1].toLocaleString("en")} to ₩${tq[2].toLocaleString("en")}</span><span class="tag tx">Compare: transit fare × 4 in Naver Map vs the Uber or K.Ride quote</span>`:"";
   return `<div class="wrap"><article class="card${f.i===j&&f.badge?" now":""}" ${f.i===j?'id="focus"':""}>
   ${f.i===j&&f.badge?`<span class="badge">${f.now?"Now":"Next up"}</span>`:""}
   <div class="time">${s.lab||s.a+" – "+s.b}</div><h3>${esc(s.en)}</h3>
